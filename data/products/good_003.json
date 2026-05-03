@@ -1,0 +1,18 @@
+{
+  "product_id": "prod_inbox_good_003",
+  "name": "Six Zero Double Black Diamond Control",
+  "category": "paddles",
+  "brand": "Six Zero",
+  "price": 180.00,
+  "description": "The Six Zero Double Black Diamond Control paddle utilizes multi-stage cold and hot molding technology to create an aerodynamic flare. Its premium Japanese Toray 700K carbon face delivers pinpoint precision and maximum spin on drops and dinks.",
+  "specifications": {
+    "weight": "8.1 oz",
+    "grip_size": "4.25 in",
+    "face_material": "Japanese Toray 700K Raw Carbon",
+    "core": "16 mm honeycomb polymer",
+    "shape": "hybrid elongated",
+    "length": "16.3 in",
+    "width": "7.5 to 7.7 in flared"
+  },
+  "care_instructions": "Store in a protective case and wipe clean with water."
+}

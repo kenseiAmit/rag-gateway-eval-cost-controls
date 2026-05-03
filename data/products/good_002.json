@@ -1,0 +1,18 @@
+{
+  "product_id": "prod_inbox_good_002",
+  "name": "CRBN 1X Power Series 16mm",
+  "category": "paddles",
+  "brand": "CRBN",
+  "price": 229.99,
+  "description": "The CRBN 1X Power Series 16mm is an elongated thermoformed paddle engineered for aggressive all-court competitors. Featuring a Toray T700 raw carbon fiber face and reinforced unibody foam-injected edge walls, it combines elite durability with massive put-away power.",
+  "specifications": {
+    "weight": "8.0-8.3 oz",
+    "grip_size": "4.25 in",
+    "face_material": "Toray T700 raw carbon fiber",
+    "core": "16 mm polypropylene honeycomb",
+    "shape": "elongated",
+    "length": "16.5 in",
+    "width": "7.5 in"
+  },
+  "care_instructions": "Wipe down with a carbon cleaning block or damp cloth. Never leave in vehicles exceeding 120F."
+}
