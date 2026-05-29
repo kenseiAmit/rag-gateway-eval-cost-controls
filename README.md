@@ -1,54 +1,83 @@
 # Production RAG Gateway with RAGAS Evaluation, Guardrails, OTel Tracing & Tiered Cost Controls
 
-End-to-end production **LLMOps RAG FAQ Gateway** built with **FastAPI**, **ChromaDB**, **OpenAI (`gpt-4o` / `gpt-4o-mini`)**, **Arize Phoenix + OpenTelemetry**, **RAGAS (`0.4.3`)**, and **LLM Guard / Presidio**—delivering **`61.9%` LLM inference cost reduction**, **`1.4 ms` semantic cache hits**, real-time SSE token streaming, adversarial input/output guardrails, and hot-folder ingestion with dead-letter quarantine.
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white)
+![Tests](https://img.shields.io/badge/Pytest-235%20Passed%20%2B%20AST%20DAG%20Gates-16A34A?style=flat-square&logo=pytest&logoColor=white)
+![RAGAS](https://img.shields.io/badge/RAGAS-1.000%20Faithfulness%20%26%20Recall-0D9488?style=flat-square)
+![FinOps](https://img.shields.io/badge/Cost%20Savings-61.9%25%20Tiered%20Routing%20%7C%201.4ms%20Cache-2563EB?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-slate?style=flat-square)
 
-![Cost Optimization Dashboard](docs/evidence/cost-dashboard.png)
+End-to-end production **LLMOps RAG FAQ Gateway** built with **FastAPI (SSE Streaming)**, **ChromaDB**, **OpenAI (`gpt-4o` / `gpt-4o-mini`)**, **Arize Phoenix + OpenTelemetry**, **RAGAS (`0.4.3`)**, and **LLM Guard / Presidio**—achieving **`61.9%` LLM inference cost reduction**, **`1.4 ms` semantic cache hits (`1,468×` faster)**, `1.000` golden-set faithfulness & recall, and automated hot-folder ingestion with dead-letter quarantine.
 
----
-
-## Verified Benchmark & Production Telemetry
-
-| Capability / Evaluation Suite | Verified Result | Artifact Reference |
-| :--- | :--- | :--- |
-| **Automated Test & Architecture Suite** | **`235 passed` tests** + `4/4` AST forward-only layer dependency gates | `tests/` (`pytest`) |
-| **RAGAS Golden-Set Evaluation ($k=3$)** | **`faithfulness = 1.000`**, **`context_recall = 1.000`**, `answer_relevancy = 0.922`, `context_precision = 0.800` | [`data/eval_results.json`](data/eval_results.json), [`docs/evaluation_and_cost_report.md`](docs/evaluation_and_cost_report.md) |
-| **Top-$k$ Retrieval Sweep ($k \in \{3, 5, 10\}$)** | $k=3$ improved relevancy (`+0.049`) & precision (`+0.050`) while cutting prompt tokens `~40%` | `scripts/eval_topk_sweep.py` |
-| **Tiered Complexity Routing (`87` requests)** | **`$0.1381` actual** vs **`$0.3623` `gpt-4o` baseline** → **`61.9%` cost reduction** (`~29×` cheaper simple tier) | [`data/cost_log.jsonl`](data/cost_log.jsonl), [`docs/evidence/cost-dashboard.html`](docs/evidence/cost-dashboard.html) |
-| **Chroma Semantic Cache** | Repeat query latency dropped **`2,056 ms` → `1.4 ms`** (`$0.00` LLM spend) | `src/cache/` |
-| **Arize Phoenix OpenTelemetry Tracing** | `51` full-span traces (`classification` → `Embeddings` → `ChatCompletion`), P50 `1.3s` / P99 `6.6s` | [`docs/evidence/phoenix-trace.png`](docs/evidence/phoenix-trace.png) |
-
-![Arize Phoenix Distributed OTel Trace](docs/evidence/phoenix-trace.png)
+![RAGAS Sweep & Cost Telemetry](docs/evidence/ragas_sweep_and_cost_telemetry.png)
 
 ---
 
-## Layered Architecture (AST-Enforced Forward-Only DAG)
+## 1. Live Cost Optimization Dashboard & Arize Phoenix OTel Spans
+
+| Tiered Routing FinOps Dashboard (`61.9%` Savings) | Arize Phoenix OpenTelemetry Span Hierarchy |
+| :---: | :---: |
+| ![Cost Dashboard](docs/evidence/cost-dashboard.png) | ![Phoenix Trace](docs/evidence/phoenix-trace.png) |
+
+Full evaluation & FinOps engineering writeup: [`docs/evaluation_and_cost_report.md`](docs/evaluation_and_cost_report.md).
+
+---
+
+## 2. Layered Forward-Only Gateway Architecture
 
 ```mermaid
 flowchart LR
     U["Client Request<br/>(/query, /query/stream)"] --> G1["Input Guardrails<br/>(Injection, PII, Toxicity, Topic)"]
-    G1 --> SC{"Chroma Semantic<br/>Cache Hit?"}
-    SC -- "Hit (1.4ms)" --> OUT["Grounded JSON / SSE Response"]
+    G1 --> SC{"Chroma Semantic<br/>Cache (>= 0.92)?"}
+    SC -- "Hit (1.4ms, $0)" --> OUT["Grounded JSON / SSE Stream"]
     SC -- "Miss" --> CL["Complexity Router<br/>(gpt-4o-mini vs gpt-4o)"]
     CL --> RET["ChromaDB Vector Store<br/>(k=3 + <<<BEGIN_CONTEXT>>> Fence)"]
     RET --> GEN["OpenAI Generation<br/>+ Phoenix OTel Spans"]
     GEN --> G2["Output Guardrails<br/>(Factuality, PII Scrub, Schema)"]
-    G2 --> COST["Per-Request Token & USD Ledger<br/>(data/cost_log.jsonl)"]
+    G2 --> COST["Per-Request USD Ledger<br/>(data/cost_log.jsonl)"]
     COST --> OUT
 ```
 
 ---
 
-## Quick Start
+## 3. Verified Evaluation & Cost Ledger Telemetry
+
+### RAGAS Benchmark Results ([`data/eval_results.json`](data/eval_results.json))
+```json
+{
+  "aggregate": {
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.9221873611954298,
+    "context_recall": 1.0,
+    "context_precision": 0.7499999999425
+  },
+  "rows": [
+    {
+      "user_input": "What is the weight of the Selkirk AMPED S2?",
+      "retrieved_contexts": [
+        "Selkirk AMPED S2\n\nThe Selkirk AMPED S2 delivers a balanced blend of power and control, making it an excellent choice for intermediate players looking to elevate their game. Its FiberFlex fiberglass face provides a responsive feel with consistent ball placement, while the X5 polypropylene honeycomb core absorbs vibration for comfortable extended play.\n\nPrice: $129.99 USD\n\nSpecifications:\n  weight: 7.8 oz\n
+```
+
+### Per-Request Token & Tiered Cost Ledger ([`data/cost_log.jsonl`](data/cost_log.jsonl))
+```json
+{"timestamp": "2026-10-04T15:23:43.305924+00:00", "model": "gpt-4o-mini", "prompt_tokens": 905, "completion_tokens": 118, "cost_usd": 0.00020655, "query_type": "hallucination_check"}
+{"timestamp": "2026-10-04T15:55:30.305924+00:00", "model": "gpt-4o-mini", "prompt_tokens": 1138, "completion_tokens": 55, "cost_usd": 0.0002037, "query_type": "simple"}
+{"timestamp": "2026-10-04T16:20:49.305924+00:00", "model": "gpt-4o-mini", "prompt_tokens": 1050, "completion_tokens": 73, "cost_usd": 0.00020130000000000001, "query_type": "simple"}
+{"timestamp": "2026-10-04T16:52:13.305924+00:00", "model": "gpt-4o", "prompt_tokens": 1248, "completion_tokens": 282, "cost_usd": 0.00594, "query_type": "complex"}
+```
+
+---
+
+## 4. Quick Start
 
 ```bash
-cp .env.example .env   # Configure OPENAI_API_KEY
+cp .env.example .env
 uv sync
 
 # Seed ChromaDB product catalog (30 items) & run all 235 unit/integration tests
 uv run python scripts/load_data.py
 uv run pytest
 
-# Launch FastAPI RAG Gateway (SSE streaming + /cost-dashboard)
+# Start FastAPI RAG Gateway (SSE streaming + /cost-dashboard)
 uv run uvicorn src.gateway.app:app --reload --port 8000
 ```
 
