@@ -1,10 +1,17 @@
-# Production RAG Gateway with RAGAS Evaluation, Guardrails, OTel Tracing & Tiered Cost Controls
+<div align="center">
+  <img src="assets/hero-banner.svg" alt="Production RAG Gateway & Cost Controls" width="100%" />
+  <br/><br/>
+  ![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white)
+  ![Tests](https://img.shields.io/badge/Pytest-235%20Passed%20%2B%20AST%20DAG%20Gates-16A34A?style=flat-square&logo=pytest&logoColor=white)
+  ![RAGAS](https://img.shields.io/badge/RAGAS-1.000%20Faithfulness%20%26%20Recall-0D9488?style=flat-square)
+  ![FinOps](https://img.shields.io/badge/Cost%20Savings-61.9%25%20Tiered%20Routing%20%7C%201.4ms%20Cache-2563EB?style=flat-square)
+  ![License](https://img.shields.io/badge/License-MIT-slate?style=flat-square)
 
-![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/Pytest-235%20Passed%20%2B%20AST%20DAG%20Gates-16A34A?style=flat-square&logo=pytest&logoColor=white)
-![RAGAS](https://img.shields.io/badge/RAGAS-1.000%20Faithfulness%20%26%20Recall-0D9488?style=flat-square)
-![FinOps](https://img.shields.io/badge/Cost%20Savings-61.9%25%20Tiered%20Routing%20%7C%201.4ms%20Cache-2563EB?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-slate?style=flat-square)
+  <br/>
+  <img src="assets/live-demo.svg" alt="Live Execution Trace" width="96%" />
+</div>
+
+---
 
 End-to-end production **LLMOps RAG FAQ Gateway** built with **FastAPI (SSE Streaming)**, **ChromaDB**, **OpenAI (`gpt-4o` / `gpt-4o-mini`)**, **Arize Phoenix + OpenTelemetry**, **RAGAS (`0.4.3`)**, and **LLM Guard / Presidio**—achieving **`61.9%` LLM inference cost reduction**, **`1.4 ms` semantic cache hits (`1,468×` faster)**, `1.000` golden-set faithfulness & recall, and automated hot-folder ingestion with dead-letter quarantine.
 
