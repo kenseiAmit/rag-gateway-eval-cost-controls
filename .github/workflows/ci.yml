@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  architecture-and-unit-tests:
+    name: AST Layer DAG & Unit Suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install core gateway & test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install "fastapi>=0.111,<1" "pydantic>=2.7,<3" "pydantic-settings>=2.3,<3" "python-dotenv>=1.0,<2" "openai>=1.30,<3" "tiktoken>=0.7,<1" "jinja2>=3.1,<4" "pytest>=8.2,<9" "pytest-asyncio>=0.23,<1" "httpx>=0.27,<1"
+      - name: Run AST forward-only dependency graph & unit gates
+        env:
+          PYTHONPATH: .
+          OPENAI_API_KEY: sk-test-ci-placeholder
+        run: pytest tests/integration/test_dependency_graph.py tests/test_config_base_url.py tests/cost/ tests/optimization/ -v
