@@ -1,5 +1,6 @@
 # Production RAG Gateway with RAGAS Evaluation, Guardrails, OTel Tracing & Tiered Cost Controls
 
+[![CI](https://github.com/kenseiAmit/rag-gateway-eval-cost-controls/actions/workflows/ci.yml/badge.svg)](https://github.com/kenseiAmit/rag-gateway-eval-cost-controls/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Tests](https://img.shields.io/badge/Pytest-235%20Passed%20%2B%20AST%20DAG%20Gates-16A34A?style=flat-square&logo=pytest&logoColor=white)
 ![RAGAS](https://img.shields.io/badge/RAGAS-1.000%20Faithfulness%20%26%20Recall-0D9488?style=flat-square)
