@@ -13,6 +13,8 @@
 
 ---
 
+![Production RAG Gateway — Semantic Cache & FinOps Architecture](docs/images/architecture_blueprint.png)
+
 End-to-end production **LLMOps RAG FAQ Gateway** built with **FastAPI (SSE Streaming)**, **ChromaDB**, **OpenAI (`gpt-4o` / `gpt-4o-mini`)**, **Arize Phoenix + OpenTelemetry**, **RAGAS (`0.4.3`)**, and **LLM Guard / Presidio**—achieving **`61.9%` LLM inference cost reduction**, **`1.4 ms` semantic cache hits (`1,468×` faster)**, `1.000` golden-set faithfulness & recall, and automated hot-folder ingestion with dead-letter quarantine.
 
 ![RAGAS Sweep & Cost Telemetry](docs/evidence/ragas_sweep_and_cost_telemetry.png)
