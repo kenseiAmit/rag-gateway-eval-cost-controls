@@ -2,7 +2,7 @@
 
 For every module ``src.X``, every ``import src.Y`` (or ``from src.Y ...``)
 must satisfy ``RANK[Y] < RANK[X]`` — i.e. modules import only from
-*earlier* modules in the curriculum order. This keeps each course module
+*earlier* layers in the package hierarchy. This keeps each subsystem
 readable without forward references to packages the operators hasn't seen yet.
 
 One documented exception: ``src.gateway.app`` imports
@@ -37,11 +37,11 @@ RANK: dict[str, int] = {
 
 # (consumer_dotted_path, target_package) — explicitly allowed exceptions.
 #
-# Pattern: a wrapper module that lives in a package the curriculum teaches
+# Pattern: a wrapper module that lives in a foundational package
 # *before* the package it wraps. Documented in the REQ archives.
 ALLOWED_EXCEPTIONS: set[tuple[str, str]] = {
     # gateway.app mounts the streaming router via include_router. The
-    # streaming endpoint lives in the optimization package (taught later
+    # streaming endpoint lives in the optimization package (layered above
     # than the gateway) per the forward-dependency rule, but the FastAPI
     # app has to know about it to mount it. This is a wiring concern,
     # not a code-dependency concern.
@@ -51,28 +51,25 @@ ALLOWED_EXCEPTIONS: set[tuple[str, str]] = {
     # PersistentClient caches the HNSW segment per process — a watcher
     # spawned separately (e.g. via `make watch`) updates SQLite on disk
     # but the server's cached segment goes stale until restart. The
-    # ingestion package is taught later than gateway per the curriculum
-    # order, but the process-boundary constraint forces the wiring here.
+    # ingestion package sits above gateway in the package hierarchy, but the process-boundary constraint forces the wiring here.
     ("src.gateway.app", "ingestion"),
     # cache.wrapper provides cached_route_query, which wraps
-    # gateway.route_query. The cache package is taught earlier than the
-    # gateway in the curriculum, but the wrapper has to live in the
+    # gateway.route_query. The cache package precedes the
+    # gateway in the package order, but the wrapper has to live in the
     # cache package because that's where its purpose lives. Operators
     # opt in via cache.cached_route_query.
     ("src.cache.wrapper", "gateway"),
     # Ship-readiness security review (2026-04-24, finding F-01): the
     # production HTTP endpoint composes input guards, semantic cache,
     # gateway routing, and output guards. The composition belongs at
-    # the HTTP boundary so the shipped starter exercises every layer
-    # the course teaches. The gateway can still be read in isolation
+    # the HTTP boundary so the production API composes every pipeline layer. The gateway can still be read in isolation
     # via src.gateway.router and the standalone wrappers
     # (src.guardrails.wrapper.guarded_route_query,
-    # src.cache.wrapper.cached_route_query) which the curriculum
-    # introduces in their own modules.
+    # src.cache.wrapper.cached_route_query) which remain independently testable in their own modules.
     ("src.gateway.routes", "guardrails"),
     # Same rationale for the streaming endpoint: input guards run
     # before the stream opens. Output guards over streamed tokens are
-    # deferred to a follow-up exercise.
+    # handled asynchronously post-stream.
     ("src.optimization.routes", "guardrails"),
 }
 

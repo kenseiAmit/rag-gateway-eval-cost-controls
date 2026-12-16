@@ -1,7 +1,7 @@
 """Streaming HTTP route — POST /query/stream as Server-Sent Events.
 
 Lives in the optimization package, not the gateway, to keep the
-forward-dependency rule: the gateway module is taught before
+layered architecture rule: the core gateway package precedes
 optimization, so the gateway code shouldn't depend on optimization.
 ``src.gateway.app`` mounts this router via ``include_router`` the same
 way it mounts the cost dashboard — that's the documented exception.
@@ -10,7 +10,7 @@ Input guards run before the stream is opened: prompt-injection blocks
 return a single ``data:`` event with ``blocked_by`` set, and PII in the
 question is redacted before retrieval and generation. Output guards over
 streamed tokens are intentionally deferred — applying them on a partial
-answer is a follow-up exercise in the optimization or guardrails module.
+answer is a future enhancement in the optimization or guardrails layer.
 """
 
 import json
@@ -102,7 +102,7 @@ async def query_stream(request: StreamQueryRequest) -> StreamingResponse:
     to a single ``done`` event; PII is redacted in-place). Output guards
     over a partial token stream are intentionally deferred — applying NLI
     or banned-topics checks across an in-flight stream is a follow-up
-    exercise in the optimization module.
+    enhancement in the optimization package.
     """
     if reason := detect_prompt_injection(request.question):
         blocked = _safe_response(SAFE_BLOCKED_MESSAGE, blocked_by=reason)

@@ -1,6 +1,6 @@
 """HTTP API: POST /query, GET /health.
 
-The ``/query`` handler composes the full LLM Ops stack the course teaches:
+The ``/query`` handler composes the full production LLMOps pipeline:
 input guards (regex-based prompt-injection detection + PII redaction),
 semantic cache lookup against the redacted question, the tiered model
 router, and output guards (hallucination + off-topic). Cleaned questions
@@ -9,7 +9,7 @@ requests return a safe ``QueryResponse`` with ``blocked_by`` set.
 
 Layer-by-layer alternates (``guarded_route_query``, ``cached_route_query``,
 the LLM-Guard variant) remain available as standalone wrappers for tests
-and for module-by-module exploration in the curriculum.
+and for isolated layer-by-layer integration testing.
 """
 
 from fastapi import APIRouter

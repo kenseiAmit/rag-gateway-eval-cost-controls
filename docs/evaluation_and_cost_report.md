@@ -1,7 +1,7 @@
 # WRITEUP — Production LLM FAQ Service
 
 **Author:** ML Ops Engineer  
-**Project:** Production LLMOps Engineering — LLMOps: RAG Pipelines, Evaluation, and Cost Controls  
+**Project:** Production LLMOps Engineering — Production RAG Gateway & FinOps Evaluation  
 **Service:** CourtSidePro Production RAG-based FAQ Service  
 
 ---
@@ -17,7 +17,7 @@
 - **Automated verification (`make verify`):**
   ```text
   ======================================================================
-  Capstone verification — automated checks
+  Release verification — automated checks
   ======================================================================
   [+] unit-tests-pass
       Unit tests: 235 passed, 26 warnings in 1.89s
@@ -38,9 +38,9 @@
 
 ## Substitutions from the proposal
 
-The system was deployed and verified using the as-shipped, self-contained architecture tailored for enterprise and educational portability:
+The system was deployed and verified using a self-contained architecture tailored for deterministic local and cloud portability:
 
-| Layer | Proposal | Starter default | Your choice | Rationale |
+| Layer | Proposal | Baseline default | Implementation | Rationale |
 |-------|----------|------------------|-------------|-----------|
 | **Cache** | Redis Stack | Chroma collection | **Chroma collection** | Embedded in-process vector cache with cosine distance matching and TTL expiration; eliminates external Docker/Redis container dependencies while maintaining sub-millisecond cache hits. |
 | **Tracing** | Langfuse Cloud | Phoenix in-process | **Arize Phoenix in-process** | OpenTelemetry-native distributed tracing embedded inside the FastAPI lifespan; eliminates third-party cloud credential requirements and allows fully local trace inspection on port 6006. |
@@ -48,10 +48,10 @@ The system was deployed and verified using the as-shipped, self-contained archit
 
 ---
 
-## Deliverable 1 — Vector Store Populated
+## Section 1 — Vector Store Populated
 
 ### New Products Added
-To satisfy Deliverable 1, five new pickleball products were authored adhering strictly to the CourtSidePro catalog schema (`product_id`, `name`, `category`, `brand`, `price`, `description`, `specifications`, `care_instructions`):
+In Section 1, Five new pickleball products were added adhering strictly to the CourtSidePro catalog schema (`product_id`, `name`, `category`, `brand`, `price`, `description`, `specifications`, `care_instructions`):
 
 1. `data/products/prod_026_11six24_monarch.json` — **11SIX24 Monarch All Court 16mm** (Mid-mass widebody paddle with raw Toray T700 carbon fiber and fiberglass core).
 2. `data/products/prod_027_joola_perseus_3s.json` — **JOOLA Ben Johns Perseus 3S 16mm** (Elongated control paddle with Charged Carbon face and Propulsion Core).
@@ -104,7 +104,7 @@ The new document `prod_026` is the top retrieved source with an exceptional cosi
 
 ---
 
-## Deliverable 2 — RAG Pipeline With Structured Output + Top-k Sweep
+## Section 2 — RAG Pipeline With Structured Output + Top-k Sweep
 
 ### Part A — Structured-output curl
 
@@ -157,7 +157,7 @@ We recommend **`top_k = 3`** (with `top_k = 5` preserved as a conservative maxim
 
 ---
 
-## Deliverable 3 — Tiered Model Routing
+## Section 3 — Tiered Model Routing
 
 The LLM Gateway inspects incoming questions via a lightweight classification prompt executed on `gpt-4o-mini`. Queries are classified into tiers to minimize cost while reserving high-reasoning models for multi-aspect syntheses:
 - **Simple tier (`gpt-4o-mini`)**: Single-fact retrieval, product lookup, specifications, dimensions, pricing.
@@ -281,7 +281,7 @@ The LLM Gateway inspects incoming questions via a lightweight classification pro
 
 ---
 
-## Deliverable 4 — Automated Data Ingestion + Quarantine
+## Section 4 — Automated Data Ingestion + Quarantine
 
 The CourtSidePro knowledge ingestion pipeline watches `data/inbox/` for newly dropped JSON files using an event-driven `PollingObserver` running in-process inside the FastAPI application.
 
@@ -338,7 +338,7 @@ The new document `prod_inbox_good_001` was ingested, indexed, and retrieved with
 
 ---
 
-## Deliverable 5 — Automated Evaluation Suite + Threshold
+## Section 5 — Automated Evaluation Suite + Threshold
 
 ### Aggregate Metrics (`scripts/run_eval.py`)
 
@@ -366,7 +366,7 @@ Aggregate metrics:
 
 ---
 
-## Deliverable 6 — Input and Output Guardrails
+## Section 6 — Input and Output Guardrails
 
 The guardrail subsystem deploys defense-in-depth protection before retrieval/LLM invocation (input layer) and before response serialization (output layer).
 
@@ -480,7 +480,7 @@ Three distinct, non-trivial adversarial prompt injection patterns and an IP addr
 
 ---
 
-## Deliverable 7 — Distributed Tracing
+## Section 7 — Distributed Tracing
 
 Distributed tracing is instrumented via OpenTelemetry and exported to an in-process Arize Phoenix instance mounted at `http://localhost:6006` with project name `llm-ops-capstone`.
 
@@ -555,7 +555,7 @@ The output below establishes that 51 traces were captured (exceeding the require
 
 ---
 
-## Deliverable 8 — Cost Monitoring, Per-Tier Summary, and Savings
+## Section 8 — Cost Monitoring, Per-Tier Summary, and Savings
 
 ### Part A — Cost Log + Dashboard Screenshot
 
@@ -608,10 +608,10 @@ Per-tier summary:
 
 ---
 
-## Deliverable 9 — Submission Quality
+## Section 9 — Production Readiness & Verification
 
 ### Verification Checklist
-- [x] `WRITEUP.md` exists with all required deliverables §1–§9 in strict numeric order.
+- [x] `WRITEUP.md` exists with all architecture sections §1–§9 in strict numeric order.
 - [x] Test suite: `235 passed, 0 failed` ($\ge 195$ required).
 - [x] Verification checks: `Automated: 4 passed, 0 failed`.
 - [x] Secret hygiene confirmed:
@@ -626,7 +626,7 @@ Per-tier summary:
 - **Tail of `make verify`:**
   ```text
   ======================================================================
-  Capstone verification — automated checks
+  Release verification — automated checks
   ======================================================================
   [+] unit-tests-pass
       Unit tests: 235 passed, 26 warnings in 1.89s

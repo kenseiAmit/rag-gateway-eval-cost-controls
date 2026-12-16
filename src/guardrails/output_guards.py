@@ -1,6 +1,6 @@
 """Output-side validators: hallucination + off-topic.
 
-Heuristic implementations sized for the capstone. The teaching point is
+Lightweight heuristic implementations. The architectural goal is
 *what* to check; the implementation can be replaced with an LLM judge or
 an embedding-similarity check in production.
 

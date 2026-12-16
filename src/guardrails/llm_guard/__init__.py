@@ -1,14 +1,13 @@
 """LLM Guard (ProtectAI) implementation of the same four checks as the regex version.
 
 Why a second implementation:
-- The course originally specified Guardrails AI Hub validators, but the
-  Hub's prompt-injection validator (Rebuff-backed) was archived May 2025 and
-  requires Pinecone — a classroom-hostile dependency.
+- Guardrails AI Hub's prompt-injection validator (Rebuff-backed) was archived
+  in May 2025 and requires an external Pinecone index.
 - LLM Guard ships ML-backed scanners (DeBERTa for injection, Presidio for PII,
   transformer classifiers for topic + factuality) that all run locally with no
   external accounts.
-- Shipping both implementations lets students diff rule-based vs. ML-based
-  validation side-by-side without leaving the repo.
+- Shipping both implementations allows side-by-side benchmarking of rule-based
+  vs. ML-based validation without external cloud dependencies.
 
 Tests mock the scanner classes in ``tests/conftest.py``; real runs download
 ~400 MB of models on first scan.

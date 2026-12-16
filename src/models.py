@@ -1,4 +1,4 @@
-"""Shared Pydantic models used across the capstone project."""
+"""Shared Pydantic models used across the LLMOps gateway."""
 
 from pydantic import BaseModel
 

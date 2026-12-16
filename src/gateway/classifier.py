@@ -2,7 +2,7 @@
 
 A small LLM self-classification beats keyword heuristics because it
 generalises to unseen phrasings. Cost is ~$0.0001 per call, which is
-the price of teaching students that cheap models can be useful
+demonstrating that compact models provide reliable low-latency
 infrastructure for routing decisions, not just answer generation.
 
 To change the routing prompt, edit ``prompts/classifier.j2``. Bad JSON

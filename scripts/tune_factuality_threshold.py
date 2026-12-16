@@ -22,7 +22,7 @@ scanner's `_tokenizer` and `_model` fields directly. Reason: the public
 line 73), and only returns a `risk_score` that mixes the threshold into
 the score we want to extract. There's no public alternative in
 llm-guard 0.3.x. The lockfile pins llm-guard <1.0 so this stays stable
-for the course's lifetime.
+across reproducible benchmark runs.
 
 Usage:
 

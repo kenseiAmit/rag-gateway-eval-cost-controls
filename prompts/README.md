@@ -40,7 +40,7 @@ vector store. The BEGIN/END framing is the canonical mitigation for
 into the same prompt as system instructions.
 
 This is the resolution of finding F-06 in the security review at
-`docs/security-review/2026-04-24-capstone-ship-readiness.md`. If you change
+`docs/security-review/2026-04-24-gateway-ship-readiness.md`. If you change
 the template, run `pytest tests/gateway/test_routes.py -v` to confirm no
 regressions in the composed request-flow tests.
 

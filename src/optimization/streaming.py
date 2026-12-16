@@ -5,7 +5,7 @@ token in <500 ms instead of waiting 3+ s for the whole answer. Total
 generation time is similar to the blocking call.
 
 We measure both blocking and streaming and report the comparison so
-students can see when streaming is worth the extra plumbing.
+engineers can quantify when streaming justifies the extra plumbing.
 """
 
 import time

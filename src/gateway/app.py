@@ -122,7 +122,7 @@ def create_app() -> FastAPI:
     - ``src/cost/dashboard.py`` → ``GET /cost-dashboard``
     - ``src/optimization/routes.py`` → ``POST /query/stream``
 
-    Mounting routers from later-curriculum packages (here: optimization)
+    Mounting routers from downstream feature packages (here: optimization)
     is the documented exception in the forward-dependency fitness
     function (``tests/integration/test_dependency_graph.py``). The app is
     a wiring layer, so it's allowed to know about every package.

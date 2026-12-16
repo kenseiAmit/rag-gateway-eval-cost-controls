@@ -79,7 +79,7 @@ install-guardrails-models: ## Pre-download LLM Guard transformer models (~700MB;
 test: ## Run the unit + integration test suite
 	uv run pytest tests/ -q
 
-verify: ## Run the capstone verification checklist
+verify: ## Run the production readiness verification checklist
 	uv run python scripts/verify_capstone.py
 
 show-traces: ## Export recent Phoenix traces as markdown (architecture check fallback)

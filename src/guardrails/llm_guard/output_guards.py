@@ -46,7 +46,7 @@ def _get_topic_scanner() -> BanTopics:
 #
 # Lazy-init: live /query routes through src.guardrails.llm_judge for
 # hallucination checks (NLI had a 40% FPR on grounded answers — see
-# llm_judge/output_guards.py). This NLI variant is kept for the curriculum
+# llm_judge/output_guards.py). This NLI variant is retained for offline benchmarking
 # comparison module, but module import shouldn't pay the model load cost
 # nor force the workspace image to pre-cache the underlying weights.
 _factuality_scanner: FactualConsistency | None = None

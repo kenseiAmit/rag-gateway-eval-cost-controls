@@ -1,1 +1,1 @@
-"""LLM Ops capstone source package."""
+"""LLMOps gateway source package."""

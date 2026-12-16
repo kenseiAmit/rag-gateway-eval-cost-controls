@@ -1,7 +1,7 @@
 """Input-side validators: prompt injection detection and PII redaction.
 
 Lightweight regex/heuristic implementations chosen over Guardrails Hub
-validators for capstone reliability. The Hub validators (e.g.
+validators for deterministic offline reliability. The Hub validators (e.g.
 ``hub://guardrails/detect_pii``) are the production upgrade path covered
 in the Guardrails module's content; LLM Guard's ML-backed scanners (in
 the sibling ``llm_guard/`` package) are a second upgrade path that runs

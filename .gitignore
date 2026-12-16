@@ -8,7 +8,7 @@ __pycache__/
 .venv/
 .pytest_cache/
 
-# Local on-disk data stores written by the starter at runtime
+# Local on-disk data stores written at runtime
 data/chroma/
 data/phoenix/
 !data/cost_log.jsonl

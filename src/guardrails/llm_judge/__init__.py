@@ -7,7 +7,7 @@ scanner as the live default — see
 calibration evidence motivating the swap.
 
 The NLI scanner code at ``src.guardrails.llm_guard`` remains in the
-tree as a teaching reference; only the live ``/query`` import is
+tree as a reference implementation; only the live ``/query`` import is
 swapped.
 """
 
